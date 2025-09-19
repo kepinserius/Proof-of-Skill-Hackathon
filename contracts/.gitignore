@@ -1,0 +1,9 @@
+# Contracts .gitignore
+node_modules
+.env
+artifacts/
+cache/
+ coverage/
+*.log
+.DS_Store
+*.pem

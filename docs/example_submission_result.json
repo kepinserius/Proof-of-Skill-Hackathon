@@ -1,0 +1,18 @@
+{
+  "submission_id": 12345,
+  "problem_id": 2,
+  "user_id": 67890,
+  "correctness_score": 85.0,
+  "style_score": 92.5,
+  "originality_score": 100.0,
+  "final_score": 89.0,
+  "feedback": "Great solution! Your implementation correctly handles all edge cases. The code is well-structured and documented. Consider adding more comments to explain the more complex parts of your algorithm.",
+  "logs": [
+    "Unit tests: 17/20 passed",
+    "Static analysis: 2 medium severity issues found",
+    "LLM review: Well-structured code with good documentation",
+    "Plagiarism check: 0% similarity detected"
+  ],
+  "certificate_cid": "QmXoypizjW3WknFiJnKLwHCnL72vedxjQkDDP1mXWo6uco",
+  "evaluated_at": "2023-07-15T14:30:00Z"
+}

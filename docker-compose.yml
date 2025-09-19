@@ -1,0 +1,122 @@
+version: '3.8'
+
+services:
+  # Database
+  postgres:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: hackathon_user
+      POSTGRES_PASSWORD: hackathon_password
+      POSTGRES_DB: hackathon_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hackathon_user"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # Cache/Queue
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # IPFS
+  ipfs:
+    image: ipfs/go-ipfs:v0.20.0
+    ports:
+      - "4001:4001"
+      - "5001:5001"
+      - "8080:8080"
+    volumes:
+      - ipfs_data:/data/ipfs
+
+  # Judge0 API (self-hosted)
+  judge0:
+    image: judge0/judge0:1.13.0
+    ports:
+      - "2358:2358"
+    environment:
+      - REDIS_URL=redis://redis:6379
+      - DATABASE_URL=postgresql://hackathon_user:hackathon_password@postgres:5432/hackathon_db
+    depends_on:
+      redis:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+
+  # Backend API
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql://hackathon_user:hackathon_password@postgres:5432/hackathon_db
+      - REDIS_URL=redis://redis:6379
+      - IPFS_URL=http://ipfs:5001
+      - OPENAI_API_KEY= # TODO: Set your OpenAI API key
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      ipfs:
+        condition: service_started
+    volumes:
+      - ./backend:/app
+
+  # Frontend
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_BACKEND_URL=http://localhost:8000
+    depends_on:
+      - backend
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+
+  # Evaluation Worker
+  worker:
+    build:
+      context: ./worker
+      dockerfile: Dockerfile
+    environment:
+      - DATABASE_URL=postgresql://hackathon_user:hackathon_password@postgres:5432/hackathon_db
+      - REDIS_URL=redis://redis:6379
+      - JUDGE0_URL=http://judge0:2358
+      - IPFS_URL=http://ipfs:5001
+      - OPENAI_API_KEY= # TODO: Set your OpenAI API key
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      judge0:
+        condition: service_started
+      ipfs:
+        condition: service_started
+    volumes:
+      - ./worker:/app
+      - /var/run/docker.sock:/var/run/docker.sock  # For Docker-in-Docker sandboxing
+
+volumes:
+  postgres_data:
+  redis_data:
+  ipfs_data:

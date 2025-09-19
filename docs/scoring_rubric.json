@@ -1,0 +1,64 @@
+{
+  "scoring_rubric": {
+    "correctness": {
+      "description": "How well the solution solves the problem and handles edge cases",
+      "weight": 0.6,
+      "scale": {
+        "0-59": "F - Fails to solve the problem",
+        "60-69": "D - Solves basic cases but misses edge cases",
+        "70-79": "C - Solves most cases with minor issues",
+        "80-89": "B - Solves all cases with good handling of edge cases",
+        "90-100": "A - Solves all cases with excellent edge case handling"
+      }
+    },
+    "style": {
+      "description": "Code organization, readability, and documentation",
+      "weight": 0.2,
+      "scale": {
+        "0-59": "F - Poorly organized, unreadable code",
+        "60-69": "D - Basic organization with minimal comments",
+        "70-79": "C - Reasonably organized with some comments",
+        "80-89": "B - Well-organized with good documentation",
+        "90-100": "A - Exemplary code structure and comprehensive documentation"
+      }
+    },
+    "originality": {
+      "description": "How unique and creative the solution is",
+      "weight": 0.2,
+      "scale": {
+        "0-59": "F - Heavily copied or plagiarized",
+        "60-69": "D - Mostly conventional approach with little originality",
+        "70-79": "C - Some creative elements or optimizations",
+        "80-89": "B - Creative approach with notable optimizations",
+        "90-100": "A - Highly original approach with significant optimizations"
+      }
+    }
+  },
+  "nft_rarity_mapping": {
+    "0-69": {
+      "rarity": "Common",
+      "color": "Gray",
+      "description": "Basic participation certificate"
+    },
+    "70-79": {
+      "rarity": "Uncommon",
+      "color": "Green",
+      "description": "Above average performance"
+    },
+    "80-89": {
+      "rarity": "Rare",
+      "color": "Blue",
+      "description": "Excellent performance"
+    },
+    "90-94": {
+      "rarity": "Epic",
+      "color": "Purple",
+      "description": "Outstanding performance"
+    },
+    "95-100": {
+      "rarity": "Legendary",
+      "color": "Orange",
+      "description": "Exceptional performance - top tier"
+    }
+  }
+}

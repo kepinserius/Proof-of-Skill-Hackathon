@@ -1,0 +1,4 @@
+# Docs .gitignore
+*.log
+.DS_Store
+*.pem

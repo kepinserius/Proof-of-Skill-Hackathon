@@ -1,0 +1,34 @@
+{
+  "name": "Proof of Skill Certificate",
+  "description": "Certificate of completion for the Blockchain Basics Challenge",
+  "image": "ipfs://QmPpNqBHfyP5C93K2nEcAmkXb9ZS7G2N2eH3MzYsQX8bBj/certificate.png",
+  "attributes": [
+    {
+      "trait_type": "Contest",
+      "value": "Blockchain Basics Challenge"
+    },
+    {
+      "trait_type": "Problem",
+      "value": "Implement a Basic Blockchain"
+    },
+    {
+      "trait_type": "Score",
+      "value": 89
+    },
+    {
+      "trait_type": "Rarity",
+      "value": "Epic"
+    },
+    {
+      "trait_type": "Issue Date",
+      "value": "2023-07-15"
+    },
+    {
+      "trait_type": "Recipient",
+      "value": "0x1234567890123456789012345678901234567890"
+    }
+  ],
+  "submission_id": 12345,
+  "contest_id": 1,
+  "problem_id": 2
+}
